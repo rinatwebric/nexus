@@ -96,7 +96,8 @@ function Header() {
             </NavLink>
           )}
           <button className="cart-btn" onClick={openCart} aria-label={t('nav.cartAria', { n: cart.count })}>
-            {t('nav.cart')}
+            <span className="cart-label">{t('nav.cart')}</span>
+            <Icon name="cart" size={18} className="cart-icon" />
             <span className="cart-count" key={cart.count}>{cart.count}</span>
           </button>
           <button className="icon-btn menu-btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="mobile-menu" aria-label={menu ? t('nav.closeMenu') : t('nav.openMenu')}>

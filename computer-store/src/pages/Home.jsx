@@ -23,10 +23,10 @@ const reveal = { variants: fadeUp, transition: { duration: 0.6, ease: 'easeOut' 
 export default function Home() {
   const { t, lang, fmt } = useLang()
   const stats = [
-    [<CountUp to={3} suffix={t('home.stats.years')} />, t('home.stats.warranty')],
-    [<CountUp to={48} suffix={t('home.stats.hours')} />, t('home.stats.assembly')],
-    [t('home.stats.delivery', { sum: fmt(FREE_COURIER_FROM) }), t('home.stats.deliveryLabel')],
-    ['24/7', t('home.stats.support')],
+    ['years', <CountUp to={3} suffix={t('home.stats.years')} />, t('home.stats.warranty')],
+    ['hours', <CountUp to={48} suffix={t('home.stats.hours')} />, t('home.stats.assembly')],
+    ['delivery', t('home.stats.delivery', { sum: fmt(FREE_COURIER_FROM) }), t('home.stats.deliveryLabel')],
+    ['support', '24/7', t('home.stats.support')],
   ]
 
   return (
@@ -48,8 +48,8 @@ export default function Home() {
 
       <section className="stats" aria-label={t('home.stats.aria')}>
         <dl className="container stats-in">
-          {stats.map(([v, l], i) => (
-            <ScrollReveal key={l} variants={fadeUp} transition={{ duration: 0.6, delay: i * 0.08, ease: 'easeOut' }} viewOptions={{ amount: 0.5 }} once>
+          {stats.map(([key, v, l], i) => (
+            <ScrollReveal key={key} variants={fadeUp} transition={{ duration: 0.6, delay: i * 0.08, ease: 'easeOut' }} viewOptions={{ amount: 0.5 }} once>
               <dt>{v}</dt><dd>{l}</dd>
             </ScrollReveal>
           ))}
